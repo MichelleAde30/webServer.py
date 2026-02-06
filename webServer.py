@@ -1,10 +1,11 @@
+from socket import *
+
 def webServer(port=13331):
   serverSocket = socket(AF_INET, SOCK_STREAM)
   serverSocket.bind(("", port))
   serverSocket.listen(1)
 
   while True:
-    print('Ready to serve...')
     connectionSocket, addr = serverSocket.accept()
 
     try:
